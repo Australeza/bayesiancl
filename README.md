@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
-[![Status](https://img.shields.io/badge/status-completed-orange.svg)](#project-status)
+[![Status](https://img.shields.io/badge/status-completed-brightgreen.svg)](#project-status)
 [![Interactive demo](https://img.shields.io/badge/demo-interactive%20explorer-2ea44f.svg)](https://australeza.github.io/bayesiancl/explorer.html)
 
 **Bayesian clustering without fixing the number of clusters.** `bayesiancl` partitions data with Bayesian inference: you give an upper bound $k$ on the number of clusters, and the method finds the most probable partition of the data, which may use fewer clusters.
