@@ -7,7 +7,7 @@
 
 **Bayesian clustering without fixing the number of clusters.** `bayesiancl` partitions data with Bayesian inference: you give an upper bound $k$ on the number of clusters, and the method finds the most probable partition of the data, which may use fewer clusters.
 
-It implements two methods, built on projection theory, that differ in the prior they place on partitions:
+I built this package for my MSc thesis in Applied Mathematics at Vrije Universiteit Amsterdam, written during an internship at KPMG, in which I extended the underlying Bayesian model. It implements two methods, built on projection theory, that differ in the prior they place on partitions:
 
 | Method | Class | Prior on partitions |
 | :--- | :--- | :--- |
@@ -16,8 +16,20 @@ It implements two methods, built on projection theory, that differ in the prior 
 
 ---
 
+## What I did
+
+- **Theory:** extended E. N. Belitser's Bayesian clustering model [[1]](#references) from two groups to any number of groups $k$, and worked out posterior inference for two priors over partitions, product-form and cardinality-based.
+- **Package:** designed and implemented `bayesiancl` (clustering algorithms, priors, posterior prediction, evaluation metrics and data simulation) for 1-D and 2-D data.
+- **Simulation study:** tested the method on simulated 2-D data across 400 settings (number of clusters, cluster separation and sample size), scored with the Adjusted Rand Index, Variation of Information and a perfect-match score.
+- **Benchmarking:** compared against K-Means and DBSCAN. ProdForm beats K-Means when clusters overlap, and DBSCAN does better only when clusters are barely separated. ProdForm scales linearly with the number of points, while CardBased becomes expensive on large datasets.
+- **Real data:** applied the method to the Iris dataset and checked its assumptions with Shapiro–Wilk and χ² tests and QQ-plots.
+- **Communication:** built the [interactive explorer](https://australeza.github.io/bayesiancl/explorer.html) and presented the method, results and limitations to KPMG's data science team.
+
+---
+
 ## Contents
 
+- [What I did](#what-i-did)
 - [How it works](#how-it-works)
 - [Installation](#installation)
 - [Quickstart](#quickstart)
@@ -31,7 +43,7 @@ It implements two methods, built on projection theory, that differ in the prior 
 
 ## How it works
 
-The methods implemented here are based on the unpublished notes *Posterior analysis for k-groups partitions* by E. N. Belitser [[1]](#references); the full theory (derivations, assumptions and proofs) is in the [thesis](docs/Bayesian_Clustering_MSc.pdf) (July 2025 version).
+The model builds on E. N. Belitser's Bayesian clustering framework [[1]](#references), which I extended in my thesis from two groups to $k$ groups, with two priors over partitions. The full theory (derivations, assumptions and proofs) is in the [thesis](docs/Bayesian_Clustering_MSc.pdf) (July 2025 version).
 
 - Each cluster is assumed to be normally distributed around an unknown "true" mean.
 - You supply **prior means**, one per possible cluster. Their number sets the upper bound $k$. For example, they can be K-Means centres.
