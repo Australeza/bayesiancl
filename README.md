@@ -3,7 +3,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-completed-brightgreen.svg)](#project-status)
-[![Interactive demo](https://img.shields.io/badge/demo-interactive%20explorer-2ea44f.svg)](https://australeza.github.io/bayesiancl/explorer.html)
 
 **Bayesian clustering without fixing the number of clusters.** `bayesiancl` partitions data with Bayesian inference: you give an upper bound $k$ on the number of clusters, and the method finds the most probable partition of the data, which may use fewer clusters.
 
@@ -23,7 +22,7 @@ I built this package for my MSc thesis in Applied Mathematics at Vrije Universit
 - **Simulation study:** tested the method on simulated 2-D data across 400 settings (number of clusters, cluster separation and sample size), scored with the Adjusted Rand Index, Variation of Information and a perfect-match score.
 - **Benchmarking:** compared against K-Means and DBSCAN. ProdForm beats K-Means when clusters overlap, and DBSCAN does better only when clusters are barely separated. ProdForm scales linearly with the number of points, while CardBased becomes expensive on large datasets.
 - **Real data:** applied the method to the Iris dataset and checked its assumptions with Shapiro–Wilk and χ² tests and QQ-plots.
-- **Communication:** built the [interactive explorer](https://australeza.github.io/bayesiancl/explorer.html) and presented the method, results and limitations to KPMG's data science team.
+- **Communication:** presented the method, results and limitations to KPMG's data science team.
 
 ---
 
@@ -126,8 +125,6 @@ Main constructor options:
 
 ### Iris dataset
 
-> 🔎 **[Try the interactive explorer](https://australeza.github.io/bayesiancl/explorer.html)**: change the upper bound $k$ with a slider and hover over points to inspect them.
-
 **ProdForm** on Iris (petal area vs. sepal area), using K-Means centres as prior means:
 
 <p align="center">
@@ -144,7 +141,6 @@ Everything in this section is reproducible from the repository (run from the rep
 
 ```bash
 python notebooks/make_readme_figures.py   # the two figures above
-python notebooks/make_explorer_data.py    # data for the interactive explorer (docs/explorer_data.json)
 ```
 
 ### Recovered normal distributions
